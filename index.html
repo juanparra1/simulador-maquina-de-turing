@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Máquinas de Turing (4 Variantes)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Simulador de Máquinas de Turing</h1>
+        <p class="subtitle">Modelos formales: Monocinta vs. Multicinta · Determinista vs. No Determinista</p>
+      </div>
+    </header>
+
+    <!-- Selector de las 4 variantes -->
+    <section class="machine-selector" id="machineSelector" aria-label="Selector de variante"></section>
+
+    <!-- Definición formal y estrategia -->
+    <section class="card info-card">
+      <div class="info-header">
+        <div>
+          <h2 id="machineTitle"></h2>
+          <p class="language-badge" id="machineLanguage"></p>
+        </div>
+        <span class="type-pill" id="machineTypePill"></span>
+      </div>
+      <p class="machine-summary" id="machineSummary"></p>
+      <p class="machine-strategy"><strong>Estrategia:</strong> <span id="machineStrategy"></span></p>
+      <div class="tuple-grid" id="tupleGrid"></div>
+    </section>
+
+    <!-- Controles de entrada y ejecución -->
+    <section class="card controls-card">
+      <div class="input-row">
+        <label for="inputString" class="input-label">Cadena de entrada <code>w</code>:</label>
+        <input type="text" id="inputString" autocomplete="off" spellcheck="false" placeholder="Ej. aabbcc" />
+        <button id="btnLoad" class="btn btn-secondary">Cargar</button>
+      </div>
+      <div class="presets-row">
+        <span class="presets-label">Pruebas rápidas:</span>
+        <div id="presetsContainer" class="presets-list"></div>
+      </div>
+      <div id="inputError" class="input-error hidden"></div>
+
+      <div class="playback-row">
+        <div class="playback-buttons">
+          <button id="btnStep" class="btn btn-primary">⏭ Paso</button>
+          <button id="btnRun" class="btn btn-secondary">▶ Ejecutar</button>
+          <button id="btnFastForward" class="btn btn-secondary">⏩ Hasta el final</button>
+          <button id="btnReset" class="btn btn-ghost">↺ Reiniciar</button>
+        </div>
+        <label class="speed-control">
+          <span>Velocidad:</span>
+          <input type="range" id="speedRange" min="80" max="900" step="20" value="380" />
+          <span id="speedLabel">380 ms</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Estado actual y visualizador de cintas -->
+    <section class="card sim-card">
+      <div class="status-bar">
+        <div class="status-metrics">
+          <span class="status-badge" id="statusBadge">En ejecución</span>
+          <span class="metric">Estado: <strong id="currentState">q0</strong></span>
+          <span class="metric"><span id="stepMetricLabel">Pasos</span>: <strong id="stepCount">0</strong></span>
+          <span class="metric hidden" id="branchMetric">Ramas activas: <strong id="activeBranchCount">1</strong></span>
+        </div>
+        <div class="status-message" id="statusMessage"></div>
+      </div>
+
+      <div id="focusedBranchNote" class="focused-note hidden"></div>
+      <div id="tapesContainer" class="tapes-container"></div>
+    </section>
+
+    <!-- Grafo de estados y transiciones (nodos y aristas) -->
+    <section class="card graph-card">
+      <div class="section-head">
+        <h3>Grafo de Estados y Transiciones</h3>
+        <div class="graph-legend">
+          <span class="legend-item"><span class="legend-dot dot-active"></span>Estado actual</span>
+          <span class="legend-item"><span class="legend-dot dot-accept"></span>Aceptación (doble círculo)</span>
+          <span class="legend-item hidden" id="legendNdItem"><span class="legend-dot dot-nd"></span>Otras ramas activas / Bifurcación</span>
+        </div>
+      </div>
+      <div id="graphContainer" class="graph-container"></div>
+    </section>
+
+    <!-- Panel de ramas BFS (solo visible en máquinas no deterministas) -->
+    <section class="card nd-card hidden" id="ndPanel">
+      <div class="section-head">
+        <h3>Exploración No Determinista (Árbol BFS nivel por nivel)</h3>
+        <span class="hint">Haz clic en cualquier rama para inspeccionar su cinta arriba.</span>
+      </div>
+      <div id="branchesGrid" class="branches-grid"></div>
+      <div id="winningTrace" class="winning-trace hidden"></div>
+    </section>
+
+    <!-- Tabla de transiciones δ -->
+    <section class="card table-card">
+      <div class="section-head">
+        <h3>Función de Transición <code>δ</code></h3>
+        <span class="hint" id="deltaSignature"></span>
+      </div>
+      <div class="table-wrap">
+        <table class="delta-table">
+          <thead>
+            <tr>
+              <th>Estado</th>
+              <th>Lee</th>
+              <th>Nuevo estado</th>
+              <th>Escribe</th>
+              <th>Mueve</th>
+              <th>Descripción</th>
+            </tr>
+          </thead>
+          <tbody id="deltaTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="examples.js"></script>
+  <script src="graph.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
